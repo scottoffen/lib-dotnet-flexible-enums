@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>FlexibleEnums</PackageId>
+    <Description>Case-insensitive, alias-aware enum conversion for .NET.</Description>
+    <PackageTags>enum;enums;alias;attribute;case-insensitive;flags;aot;trimming</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Label="AOT">
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FlexibleEnums.Json, PublicKey=$(FlexibleEnumsPublicKey)" />
+    <InternalsVisibleTo Include="FlexibleEnums.Json.Tests, PublicKey=$(FlexibleEnumsPublicKey)" />
+    <InternalsVisibleTo Include="FlexibleEnums.Tests, PublicKey=$(FlexibleEnumsPublicKey)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0' Or '$(TargetFramework)' == 'netstandard2.1'">
+    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

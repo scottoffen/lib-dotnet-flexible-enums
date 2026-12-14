@@ -1,0 +1,84 @@
+# Runs the BenchmarkDotNet project on a GitHub-hosted runner. Manual only.
+#
+# The inputs select which benchmarks run, how many times the whole run is repeated, and which
+# operating system runs them. Each repeat starts new benchmark processes, so a failure that
+# happens in some processes and not others shows up as a count of failed runs.
+#
+# To check the intermittent crash in the exact-name read of a 200-value enum, set
+# filter to *<LargeEnum>.Read_ExactName_Flexible and repeat to 15.
+name: Benchmarks
+
+on:
+  workflow_dispatch:
+    inputs:
+      filter:
+        description: 'BenchmarkDotNet filter (for example *ReadWriteBenchmarks*)'
+        required: false
+        default: '*'
+        type: string
+      repeat:
+        description: 'Number of times to repeat the run'
+        required: false
+        default: '1'
+        type: string
+      runner:
+        description: 'Runner image'
+        required: false
+        default: ubuntu-latest
+        type: choice
+        options:
+          - ubuntu-latest
+          - windows-latest
+
+permissions:
+  contents: read
+
+jobs:
+  benchmarks:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Nerdbank.GitVersioning calculates the version from the commit history.
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build src/FlexibleEnums.Benchmarks/FlexibleEnums.Benchmarks.csproj -c Release
+
+      - name: Run benchmarks
+        shell: bash
+        env:
+          FILTER: ${{ inputs.filter }}
+          REPEAT: ${{ inputs.repeat }}
+        run: |
+          mkdir -p results
+          failed=0
+
+          for i in $(seq 1 "$REPEAT"); do
+            echo "::group::Run $i of $REPEAT"
+            dotnet run -c Release --no-build --project src/FlexibleEnums.Benchmarks -- \
+              --filter "$FILTER" --artifacts "results/run-$i" 2>&1 | tee "results/run-$i.log"
+            echo "::endgroup::"
+
+            # Program.cs does not return an exit code from the benchmark results, so the log is checked instead.
+            if grep -qE "Benchmarks with issues|Fatal error" "results/run-$i.log"; then
+              echo "::warning::Run $i reported a benchmark failure."
+              failed=$((failed + 1))
+            fi
+          done
+
+          echo "$failed of $REPEAT runs reported a failure on ${{ inputs.runner }}." | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$failed" -eq 0 ]
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results-${{ inputs.runner }}
+          path: results/
+          if-no-files-found: ignore

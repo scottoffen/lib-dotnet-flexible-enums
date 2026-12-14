@@ -1,0 +1,16 @@
+<Project>
+
+  <!--
+    Stops the search for Directory.Build.props here. The props file in the src folder configures
+    packaging, strong naming, and multi-targeting, none of which apply to a benchmark project. This
+    also covers the project that BenchmarkDotNet generates under the bin folder.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+</Project>

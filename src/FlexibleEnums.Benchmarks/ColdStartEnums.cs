@@ -1,0 +1,241 @@
+namespace FlexibleEnums.Benchmarks;
+
+public enum ColdEnum01
+{
+    Value01,
+    Value02,
+    Value03,
+    Value04,
+    Value05,
+    Value06,
+    Value07,
+    Value08,
+    Value09,
+    Value10,
+    Value11,
+    Value12,
+    Value13,
+    Value14,
+    Value15,
+    Value16,
+    Value17,
+    Value18,
+    Value19,
+    Value20
+}
+
+public enum ColdEnum02
+{
+    Value01,
+    Value02,
+    Value03,
+    Value04,
+    Value05,
+    Value06,
+    Value07,
+    Value08,
+    Value09,
+    Value10,
+    Value11,
+    Value12,
+    Value13,
+    Value14,
+    Value15,
+    Value16,
+    Value17,
+    Value18,
+    Value19,
+    Value20
+}
+
+public enum ColdEnum03
+{
+    Value01,
+    Value02,
+    Value03,
+    Value04,
+    Value05,
+    Value06,
+    Value07,
+    Value08,
+    Value09,
+    Value10,
+    Value11,
+    Value12,
+    Value13,
+    Value14,
+    Value15,
+    Value16,
+    Value17,
+    Value18,
+    Value19,
+    Value20
+}
+
+public enum ColdEnum04
+{
+    Value01,
+    Value02,
+    Value03,
+    Value04,
+    Value05,
+    Value06,
+    Value07,
+    Value08,
+    Value09,
+    Value10,
+    Value11,
+    Value12,
+    Value13,
+    Value14,
+    Value15,
+    Value16,
+    Value17,
+    Value18,
+    Value19,
+    Value20
+}
+
+public enum ColdEnum05
+{
+    Value01,
+    Value02,
+    Value03,
+    Value04,
+    Value05,
+    Value06,
+    Value07,
+    Value08,
+    Value09,
+    Value10,
+    Value11,
+    Value12,
+    Value13,
+    Value14,
+    Value15,
+    Value16,
+    Value17,
+    Value18,
+    Value19,
+    Value20
+}
+
+public enum ColdEnum06
+{
+    Value01,
+    Value02,
+    Value03,
+    Value04,
+    Value05,
+    Value06,
+    Value07,
+    Value08,
+    Value09,
+    Value10,
+    Value11,
+    Value12,
+    Value13,
+    Value14,
+    Value15,
+    Value16,
+    Value17,
+    Value18,
+    Value19,
+    Value20
+}
+
+public enum ColdEnum07
+{
+    Value01,
+    Value02,
+    Value03,
+    Value04,
+    Value05,
+    Value06,
+    Value07,
+    Value08,
+    Value09,
+    Value10,
+    Value11,
+    Value12,
+    Value13,
+    Value14,
+    Value15,
+    Value16,
+    Value17,
+    Value18,
+    Value19,
+    Value20
+}
+
+public enum ColdEnum08
+{
+    Value01,
+    Value02,
+    Value03,
+    Value04,
+    Value05,
+    Value06,
+    Value07,
+    Value08,
+    Value09,
+    Value10,
+    Value11,
+    Value12,
+    Value13,
+    Value14,
+    Value15,
+    Value16,
+    Value17,
+    Value18,
+    Value19,
+    Value20
+}
+
+public enum ColdEnum09
+{
+    Value01,
+    Value02,
+    Value03,
+    Value04,
+    Value05,
+    Value06,
+    Value07,
+    Value08,
+    Value09,
+    Value10,
+    Value11,
+    Value12,
+    Value13,
+    Value14,
+    Value15,
+    Value16,
+    Value17,
+    Value18,
+    Value19,
+    Value20
+}
+
+public enum ColdEnum10
+{
+    Value01,
+    Value02,
+    Value03,
+    Value04,
+    Value05,
+    Value06,
+    Value07,
+    Value08,
+    Value09,
+    Value10,
+    Value11,
+    Value12,
+    Value13,
+    Value14,
+    Value15,
+    Value16,
+    Value17,
+    Value18,
+    Value19,
+    Value20
+}

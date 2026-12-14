@@ -1,0 +1,65 @@
+<Project>
+
+  <PropertyGroup Label="Common">
+    <TargetFrameworks>netstandard2.0;netstandard2.1;net6.0;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <PackageIcon>flexibleenums.png</PackageIcon>
+  </PropertyGroup>
+
+  <PropertyGroup Label="StrongNaming">
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)FlexibleEnums.snk</AssemblyOriginatorKeyFile>
+    <FlexibleEnumsPublicKey>00240000048000009400000006020000002400005253413100040000010001002158e59b90905afd3660bfd243ae0e3496c87f57b9772bf5b1fac06ef76e87a2d14557bd6fbf68e8cef685c880d1f8f4e0533b5c996d72d592c40b47df07707cf7c5e55b47e467c266e1e0d5825f6f57083a0ffe7d285b9ca6a75e2d192500ad3700bdd0db3376394684809a03b86bc304b95a21e449241928c32d9cb4bc4dd8</FlexibleEnumsPublicKey>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Repository">
+    <Authors>Scott Offen</Authors>
+    <Copyright>© $([System.DateTime]::UtcNow.Year) Scott Offen</Copyright>
+    <RepositoryUrl>https://github.com/scottoffen/lib-dotnet-flexible-enums</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://scottoffen.github.io/lib-dotnet-flexible-enums/</PackageProjectUrl>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Packaging">
+    <PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <PropertyGroup Label="GitVersioning">
+    <GitVersionBaseDirectory>$(MSBuildThisFileDirectory)</GitVersionBaseDirectory>
+  </PropertyGroup>
+
+  <ItemGroup Label="AssemblyAttributes">
+    <AssemblyAttribute Include="System.Runtime.InteropServices.ComVisibleAttribute">
+      <_Parameter1>false</_Parameter1>
+      <_Parameter1_IsLiteral>true</_Parameter1_IsLiteral>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup Label="BuildPackages">
+    <PackageReference Include="Nerdbank.GitVersioning" Version="3.9.50" Condition="!Exists('packages.config')">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup Label="PackageFiles">
+    <None Include="..\..\flexibleenums.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

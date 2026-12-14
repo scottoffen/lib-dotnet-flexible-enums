@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📘 FlexibleEnums Documentation
+    url: https://scottoffen.github.io/lib-dotnet-flexible-enums
+    about: Start here. Many questions are answered in the official docs.
+  - name: 🔒 Report a security vulnerability
+    url: https://github.com/scottoffen/lib-dotnet-flexible-enums/security/advisories/new
+    about: Please report vulnerabilities privately rather than as a public issue.

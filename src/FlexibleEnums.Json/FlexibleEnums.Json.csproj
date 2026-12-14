@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>FlexibleEnums.Json</PackageId>
+    <Description>System.Text.Json converter for case-insensitive, alias-aware enum conversion.</Description>
+    <PackageTags>enum;enums;json;system-text-json;json-converter;serialization;deserialization;alias;case-insensitive;flags;aot;trimming</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Label="AOT">
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FlexibleEnums.Json.Tests, PublicKey=$(FlexibleEnumsPublicKey)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0' Or '$(TargetFramework)' == 'netstandard2.1'">
+    <PackageReference Include="System.Text.Json" Version="[6.0.11, )" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FlexibleEnums\FlexibleEnums.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>
