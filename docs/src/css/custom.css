@@ -1,0 +1,27 @@
+/**
+ * FlexibleEnums — Cassette Futurism
+ * Infima color overrides for the Docusaurus classic theme.
+ */
+
+:root {
+  --ifm-color-primary: #466b0e;
+  --ifm-color-primary-dark: #3f600d;
+  --ifm-color-primary-darker: #3b5b0c;
+  --ifm-color-primary-darkest: #304a0a;
+  --ifm-color-primary-light: #4d750f;
+  --ifm-color-primary-lighter: #527b10;
+  --ifm-color-primary-lightest: #567f12;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(70, 107, 14, 0.10);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #a3e635;
+  --ifm-color-primary-dark: #92cf30;
+  --ifm-color-primary-darker: #89c42d;
+  --ifm-color-primary-darkest: #73a824;
+  --ifm-color-primary-light: #b3ed50;
+  --ifm-color-primary-lighter: #c0f16a;
+  --ifm-color-primary-lightest: #d1f68e;
+  --docusaurus-highlighted-code-line-bg: rgba(163, 230, 53, 0.15);
+}

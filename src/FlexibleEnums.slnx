@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="FlexibleEnums.Json/FlexibleEnums.Json.csproj" />
+  <Project Path="FlexibleEnums.Json.Tests/FlexibleEnums.Json.Tests.csproj" />
+  <Project Path="FlexibleEnums.Tests/FlexibleEnums.Tests.csproj" />
+  <Project Path="FlexibleEnums/FlexibleEnums.csproj" />
+</Solution>
